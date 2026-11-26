@@ -1,0 +1,43 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Datasets (raw & processed shards)
+data/raw/
+data/processed/
+*.parquet
+*.npz
+*.npy
+*.jsonl.gz
+
+# Heavy training artifacts (keep JSON/CSV/MD summaries if desired, ignore binary weights)
+artifacts/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.bin
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / IDE / Streamlit
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.streamlit/secrets.toml

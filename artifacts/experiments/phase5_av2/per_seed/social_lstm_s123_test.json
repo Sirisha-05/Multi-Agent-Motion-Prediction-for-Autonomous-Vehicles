@@ -1,0 +1,159 @@
+{
+  "ade": 15.853533610701561,
+  "fde": 31.40325044810772,
+  "min_ade_k": 2.8483784804865717,
+  "min_fde_k": 6.12003985028714,
+  "miss_rate_k": 0.84,
+  "n_valid_agents": 200,
+  "n_scenes": 200,
+  "focal_only": true,
+  "miss_threshold_m": 2.0,
+  "focal_metrics": {
+    "ade": 15.853533610701561,
+    "fde": 31.40325044810772,
+    "min_ade_k": 2.8483784804865717,
+    "min_fde_k": 6.12003985028714,
+    "miss_rate_k": 0.84,
+    "n_valid_agents": 200,
+    "n_scenes": 200
+  },
+  "all_agent_metrics": {
+    "ade": 11.973009232282639,
+    "fde": 24.229825799256023,
+    "min_ade_k": 2.08569424849274,
+    "min_fde_k": 4.424962902760495,
+    "miss_rate_k": 0.5786090576090576,
+    "n_valid_agents": 629,
+    "n_scenes": 200
+  },
+  "uncertainty": {
+    "mode_probs": {
+      "mean_entropy": 1.786927342414856,
+      "max_entropy": 1.7891356945037842,
+      "min_entropy": 1.7847689390182495,
+      "mean_top_mode_prob": 0.18311648070812225,
+      "fraction_confident": 0.0
+    },
+    "brier_score": {
+      "brier_score": 186.47799044439444,
+      "n_valid": 12000
+    },
+    "bivariate_nll": {
+      "nll_mean": 4.7165226262496605,
+      "nll_std": 2.3765250736988817,
+      "n_valid": 12000
+    },
+    "calibration": {
+      "expected_confidences": [
+        0.05,
+        0.15,
+        0.25,
+        0.35,
+        0.44999999999999996,
+        0.5499999999999999,
+        0.65,
+        0.75,
+        0.85,
+        0.95
+      ],
+      "observed_fractions": [
+        0.0045,
+        0.01,
+        0.015,
+        0.020666666666666667,
+        0.025916666666666668,
+        0.034833333333333334,
+        0.04691666666666667,
+        0.06325,
+        0.08283333333333333,
+        0.14408333333333334
+      ],
+      "ece": 0.45519999999999994
+    }
+  },
+  "by_scenario": {
+    "argoverse2": {
+      "min_ade_k": 2.8483784804865717,
+      "min_fde_k": 6.12003985028714,
+      "miss_rate_k": 0.84,
+      "n_valid_agents": 1.0,
+      "ade": 15.853533610701561,
+      "fde": 31.40325044810772
+    },
+    "av2_test": {
+      "min_ade_k": 2.8483784804865717,
+      "min_fde_k": 6.12003985028714,
+      "miss_rate_k": 0.84,
+      "n_valid_agents": 1.0,
+      "ade": 15.853533610701561,
+      "fde": 31.40325044810772
+    },
+    "city_austin": {
+      "min_ade_k": 2.9460503142740992,
+      "min_fde_k": 6.637577002578311,
+      "miss_rate_k": 0.8444444444444444,
+      "n_valid_agents": 1.0,
+      "ade": 16.487720500098334,
+      "fde": 32.94025665918986
+    },
+    "city_washington-dc": {
+      "min_ade_k": 2.7357294473510523,
+      "min_fde_k": 5.7186767137967625,
+      "miss_rate_k": 0.8461538461538461,
+      "n_valid_agents": 1.0,
+      "ade": 14.888553261756897,
+      "fde": 28.773052362295296
+    },
+    "city_miami": {
+      "min_ade_k": 2.558700430811497,
+      "min_fde_k": 5.154476221193347,
+      "miss_rate_k": 0.8070175438596491,
+      "n_valid_agents": 1.0,
+      "ade": 17.037716993114405,
+      "fde": 33.90983855933474
+    },
+    "city_pittsburgh": {
+      "min_ade_k": 2.907245287972112,
+      "min_fde_k": 7.161877630939407,
+      "miss_rate_k": 0.9354838709677419,
+      "n_valid_agents": 1.0,
+      "ade": 14.753996726005308,
+      "fde": 29.518877767747448
+    },
+    "city_dearborn": {
+      "min_ade_k": 3.64707807132176,
+      "min_fde_k": 7.317984444754464,
+      "miss_rate_k": 0.8214285714285714,
+      "n_valid_agents": 1.0,
+      "ade": 15.574218051774162,
+      "fde": 30.78869269149644
+    },
+    "city_palo-alto": {
+      "min_ade_k": 2.1450578341117272,
+      "min_fde_k": 4.300345750955435,
+      "miss_rate_k": 0.7692307692307693,
+      "n_valid_agents": 1.0,
+      "ade": 13.619618635911207,
+      "fde": 26.16998265339778
+    }
+  },
+  "params": {
+    "total": 284950,
+    "trainable": 284950
+  },
+  "latency": {
+    "mean_ms": 27.756950000184588,
+    "std_ms": 2.459333134333927,
+    "min_ms": 25.436300002183998,
+    "max_ms": 33.36889999991399,
+    "n_runs": 20,
+    "device": "cuda"
+  },
+  "protocol": {
+    "single_mode_selection": "argmax(mode_probs)",
+    "multimodal_selection": "independent min over K modes",
+    "miss_rate_threshold_m": 2.0,
+    "miss_rate_rule": "best-of-K FDE > threshold_m (<= threshold_m is a hit)",
+    "primary_scope": "focal_agent"
+  }
+}

@@ -1,0 +1,22 @@
+model:
+  name: "social_lstm"
+  type: "social_lstm"
+  num_modes: 6
+  hidden_dim: 96
+  num_layers: 2
+  agent_type_dim: 8
+  social_radius_m: 35.0
+  use_lane_context: true
+  dropout: 0.1
+
+training:
+  batch_size: 16
+  grad_accum_steps: 2
+  epochs: 20
+  lr: 1.0e-3
+  min_lr: 2.0e-5
+  weight_decay: 1.0e-4
+  grad_clip_norm: 5.0
+  early_stopping_patience: 6
+  loss_mode: "wta_nll"
+  mode_loss_weight: 1.0

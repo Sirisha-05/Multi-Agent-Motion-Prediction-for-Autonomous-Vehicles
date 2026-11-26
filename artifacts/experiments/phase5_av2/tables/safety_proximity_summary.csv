@@ -1,0 +1,4 @@
+model,label,scenes_evaluated,scenes_with_proximity_alert,alert_scene_rate,total_proximity_events,mean_min_ttc_sec
+constant_velocity,PROXIMITY ALERTS (not confirmed collisions),200,195,0.975,66377,0.26701030927835057
+social_lstm,PROXIMITY ALERTS (not confirmed collisions),200,195,0.975,66031,0.2
+interaction_transformer,PROXIMITY ALERTS (not confirmed collisions),200,197,0.985,68998,0.3089005235602094

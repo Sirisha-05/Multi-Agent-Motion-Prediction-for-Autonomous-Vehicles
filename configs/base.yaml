@@ -1,0 +1,38 @@
+project:
+  name: "MOBI-05"
+  title: "Multi-Agent Motion Prediction and Interaction-Aware Trajectory Forecasting"
+  version: "0.1.0"
+
+paths:
+  data_root: "data"
+  artifacts_root: "artifacts"
+  checkpoints_dir: "artifacts/checkpoints"
+  experiments_dir: "artifacts/experiments"
+  exports_dir: "artifacts/exports"
+
+reproducibility:
+  default_seed: 42
+  benchmark_seeds: [42, 101, 2026]
+  deterministic: true
+
+hardware:
+  device: "auto" # "auto" | "cuda" | "cpu"
+  vram_budget_mb: 3500
+  amp: true
+  num_workers: 0 # Windows-safe default for NPZ-backed SceneDataset (avoids spawn overhead)
+  pin_memory: true
+
+horizon:
+  dt: 0.1 # 10 Hz
+  t_obs: 50 # 5.0 seconds history
+  t_pred: 60 # 6.0 seconds future
+  num_modes: 6
+
+scene_tensor:
+  max_agents: 32
+  max_lanes: 64
+  lane_points: 10
+  roi_x_min: -60.0
+  roi_x_max: 90.0
+  roi_y_min: -60.0
+  roi_y_max: 60.0

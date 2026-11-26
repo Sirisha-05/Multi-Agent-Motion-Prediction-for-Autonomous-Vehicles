@@ -1,0 +1,9 @@
+model:
+  name: "constant_velocity"
+  type: "cv"
+  num_modes: 6
+  vel_window: 5
+  yaw_spread_deg: 6.0
+  speed_spread_frac: 0.10
+  sigma_0: 0.15
+  sigma_growth: 0.35

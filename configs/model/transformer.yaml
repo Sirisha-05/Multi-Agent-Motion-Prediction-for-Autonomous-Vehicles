@@ -1,0 +1,26 @@
+model:
+  name: "interaction_transformer"
+  type: "interaction_transformer"
+  num_modes: 6
+  d_model: 96
+  n_heads: 4
+  num_temporal_layers: 2
+  num_a2a_layers: 2
+  num_a2l_layers: 1
+  dim_feedforward: 192
+  dropout: 0.1
+  use_map: true
+  use_a2a_interaction: true
+  use_uncertainty_nll: true
+
+training:
+  batch_size: 16
+  grad_accum_steps: 2
+  epochs: 25
+  lr: 5.0e-4
+  min_lr: 1.0e-5
+  weight_decay: 1.0e-4
+  grad_clip_norm: 5.0
+  early_stopping_patience: 7
+  loss_mode: "wta_nll"
+  mode_loss_weight: 1.0

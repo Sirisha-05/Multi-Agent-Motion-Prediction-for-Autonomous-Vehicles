@@ -1,0 +1,8 @@
+experiment:
+  name: "carla_scenario_eval"
+  dataset_config: "configs/dataset/carla.yaml"
+  models:
+    - "configs/model/cv.yaml"
+    - "configs/model/lstm.yaml"
+    - "configs/model/transformer.yaml"
+  output_dir: "artifacts/experiments/carla_eval"

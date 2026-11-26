@@ -1,0 +1,21 @@
+experiment:
+  name: "transformer_ablations"
+  base_model_config: "configs/model/transformer.yaml"
+  seeds: [42, 123, 2026]
+  variants:
+    full_model:
+      model:
+        use_map: true
+        use_a2a_interaction: true
+        use_uncertainty_nll: true
+        num_modes: 6
+    no_map:
+      model:
+        use_map: false
+    no_a2a_interaction:
+      model:
+        use_a2a_interaction: false
+    no_nll_l2_only:
+      model:
+        use_uncertainty_nll: false
+  output_dir: "artifacts/experiments/phase5_av2/ablations"

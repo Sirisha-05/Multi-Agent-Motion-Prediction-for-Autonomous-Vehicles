@@ -1,0 +1,29 @@
+[
+  {
+    "model":"constant_velocity",
+    "label":"PROXIMITY ALERTS (not confirmed collisions)",
+    "scenes_evaluated":200,
+    "scenes_with_proximity_alert":195,
+    "alert_scene_rate":0.975,
+    "total_proximity_events":66377,
+    "mean_min_ttc_sec":0.2670103093
+  },
+  {
+    "model":"social_lstm",
+    "label":"PROXIMITY ALERTS (not confirmed collisions)",
+    "scenes_evaluated":200,
+    "scenes_with_proximity_alert":195,
+    "alert_scene_rate":0.975,
+    "total_proximity_events":66031,
+    "mean_min_ttc_sec":0.2
+  },
+  {
+    "model":"interaction_transformer",
+    "label":"PROXIMITY ALERTS (not confirmed collisions)",
+    "scenes_evaluated":200,
+    "scenes_with_proximity_alert":197,
+    "alert_scene_rate":0.985,
+    "total_proximity_events":68998,
+    "mean_min_ttc_sec":0.3089005236
+  }
+]

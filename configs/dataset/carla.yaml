@@ -1,0 +1,19 @@
+dataset:
+  name: "carla_sim"
+  source: "carla"
+  is_synthetic: false
+  label: "SIMULATOR — CARLA Traffic Scenarios"
+  host: "localhost"
+  port: 2000
+  timeout_sec: 10.0
+  synchronous_mode: true
+  fixed_delta_seconds: 0.1
+  trace_dir: "data/raw/carla_traces"
+  processed_dir: "data/processed/carla"
+  towns:
+    - "Town01"
+    - "Town03"
+    - "Town04"
+    - "Town05"
+    - "Town10HD"
+  offline_replay_fallback: true

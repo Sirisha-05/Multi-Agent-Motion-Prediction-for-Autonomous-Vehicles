@@ -1,0 +1,33 @@
+dataset:
+  name: "synthetic_studio"
+  source: "synthetic"
+  is_synthetic: true
+  label: "SYNTHETIC — Road Environment Studio & Scenario Laboratory"
+  processed_dir: "data/processed/synthetic_studio"
+  num_scenes: 6000
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  layouts:
+    - "straight_multilane"
+    - "four_way_intersection"
+    - "t_junction"
+    - "roundabout"
+    - "curved_road"
+    - "merging_lane"
+  scenarios:
+    - "straight_driving"
+    - "left_turn"
+    - "right_turn"
+    - "lane_change"
+    - "dense_intersection"
+    - "sudden_braking"
+    - "pedestrian_crossing"
+    - "merging_traffic"
+    - "unprotected_left_turn"
+    - "vehicle_cut_in"
+    - "pedestrian_emergence"
+    - "emergency_braking"
+    - "multi_agent_conflict"
+  sensor_noise_std_m: 0.04

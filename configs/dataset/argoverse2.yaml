@@ -1,0 +1,14 @@
+dataset:
+  name: "argoverse2_motion"
+  source: "argoverse2"
+  is_synthetic: false
+  label: "REAL DATASET — Argoverse 2 Motion Forecasting"
+  raw_dir: "data/raw/argoverse2"
+  processed_dir: "data/processed/argoverse2"
+  max_scenarios_train: 10000
+  max_scenarios_val: 2000
+  max_scenarios_test: 2000
+  split_by: "log_id"
+  native_hz: 10.0
+  min_observed_steps: 20
+  require_focal_track: true

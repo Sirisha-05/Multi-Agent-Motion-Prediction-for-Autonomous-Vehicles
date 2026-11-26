@@ -1,0 +1,9 @@
+experiment:
+  name: "synthetic_3seed_benchmark"
+  dataset_config: "configs/dataset/synthetic.yaml"
+  models:
+    - "configs/model/cv.yaml"
+    - "configs/model/lstm.yaml"
+    - "configs/model/transformer.yaml"
+  seeds: [42, 101, 2026]
+  output_dir: "artifacts/experiments/synthetic_benchmark"
