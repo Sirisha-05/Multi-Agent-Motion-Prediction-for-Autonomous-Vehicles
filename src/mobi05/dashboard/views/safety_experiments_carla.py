@@ -8,11 +8,11 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from mobi05.adapters.carla_adapter import CarlaAdapter
 from mobi05.dashboard.data_loader import (
     discover_checkpoints,
     get_carla_status,
     load_ablation_table,
+    load_carla_raw_scenes,
     load_eval_json,
     load_failure_cases,
     load_history_jsonl,
@@ -152,8 +152,7 @@ def render_carla_status() -> None:
             "via `CarlaScenarioRecorder`, this page will load and inspect them automatically."
         )
     else:
-        adapter = CarlaAdapter(trace_dir=status["raw_trace_dir"])
-        raw_scenes = adapter.load_raw_scenes()
+        raw_scenes = load_carla_raw_scenes(status["raw_trace_dir"])
         st.success(f"Loaded {len(raw_scenes)} genuine CARLA trace(s).")
         sel_idx = st.selectbox("Select CARLA Trace", range(len(raw_scenes)), format_func=lambda i: raw_scenes[i].scene_id)
         st.plotly_chart(make_road_network_figure(raw_scenes[sel_idx].road_network), width="stretch")

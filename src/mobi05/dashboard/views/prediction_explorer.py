@@ -12,10 +12,12 @@ from mobi05.dashboard.data_loader import (
     discover_checkpoints,
     load_model_for_inference,
     load_npz_split,
+    load_synthetic_demo_scene,
 )
 from mobi05.dashboard.plotting_plotly import make_canonical_scene_figure
 from mobi05.dashboard.theme import render_page_header, render_section_header
 from mobi05.evaluation.metrics import ade, fde, min_ade_k, min_fde_k
+from mobi05.studio.scenarios import ALL_SCENARIOS
 
 
 @st.cache_resource(show_spinner=False)
@@ -31,24 +33,50 @@ def render_motion_prediction_explorer() -> None:
         badge_tone="cyan",
     )
 
+    has_av2 = load_npz_split("argoverse2", "test")[0] is not None
+    source_options = ["argoverse2", "synthetic", "synthetic_demo"] if has_av2 else ["synthetic_demo", "argoverse2", "synthetic"]
+    source_labels = {
+        "argoverse2": "Argoverse 2 (Held-Out)",
+        "synthetic": "Synthetic Studio (NPZ)",
+        "synthetic_demo": "Synthetic Demo (In-Memory)",
+    }
+
     c1, c2, c3 = st.columns(3)
     with c1:
-        source = st.selectbox("Dataset Source", ["argoverse2", "synthetic"])
+        source = st.selectbox("Dataset Source", source_options, format_func=lambda s: source_labels[s])
     with c2:
-        split = st.selectbox("Split", ["test", "val"] if source == "argoverse2" else ["test", "val", "train"])
+        if source == "synthetic_demo":
+            demo_scenario = st.selectbox("Demo Scenario (SYNTHETIC)", list(ALL_SCENARIOS))
+            split = "demo"
+        else:
+            split = st.selectbox("Split", ["test", "val"] if source == "argoverse2" else ["test", "val", "train"])
     with c3:
         model_type = st.selectbox("Model Architecture", ["interaction_transformer", "social_lstm", "constant_velocity"])
 
-    arrays, manifest = load_npz_split(source, split)
-    if arrays is None:
-        st.error(f"Dataset split `{source}/{split}.npz` not found.")
-        return
+    if source == "synthetic_demo":
+        st.warning(
+            "**SYNTHETIC DEMO MODE (In-Memory Studio):** Scene generated on the fly (`is_synthetic=True`). "
+            "These are interactive demo trajectories only and are **NOT** Argoverse 2 or CARLA experimental results."
+        )
+        demo_seed = st.number_input("Demo Seed", min_value=0, max_value=99999, value=42, step=1)
+        arrays, manifest = load_synthetic_demo_scene(demo_scenario, int(demo_seed))
+    else:
+        arrays, manifest = load_npz_split(source, split)
+        if arrays is None:
+            st.warning(
+                f"Dataset split `{source}/{split}.npz` is not present locally (`data/processed/` is excluded from GitHub). "
+                "Switch **Dataset Source** to **Synthetic Demo (In-Memory)** above to run live demo predictions without local `.npz` files."
+            )
+            return
 
     ckpts = [c for c in discover_checkpoints() if c["model_type"] == model_type and c["has_best"]]
     ckpt_path = None
     if model_type != "constant_velocity":
         if not ckpts:
-            st.error(f"No trained checkpoints found for `{model_type}`.")
+            st.warning(
+                f"No trained checkpoints found locally for `{model_type}` (`artifacts/checkpoints/` is excluded from GitHub). "
+                "Select **`constant_velocity`** in **Model Architecture** to run the 0-parameter kinematic baseline without a checkpoint."
+            )
             return
         ckpt_names = [c["name"] for c in ckpts]
         default_idx = next((i for i, n in enumerate(ckpt_names) if "av2_s42" in n), 0)
@@ -58,7 +86,11 @@ def render_motion_prediction_explorer() -> None:
     n_scenes = arrays["agent_hist"].shape[0]
     s1, s2, s3 = st.columns([2, 1, 1])
     with s1:
-        scene_idx = st.slider("Scene Index", min_value=0, max_value=n_scenes - 1, value=0)
+        if n_scenes > 1:
+            scene_idx = st.slider("Scene Index", min_value=0, max_value=n_scenes - 1, value=0)
+        else:
+            scene_idx = 0
+            st.caption(f"Scene: `{manifest[0].get('scene_id', 'demo_scene')}` (1 scene)")
     with s2:
         obs_limit = st.slider("Obs Playback Step", min_value=5, max_value=50, value=50)
     with s3:

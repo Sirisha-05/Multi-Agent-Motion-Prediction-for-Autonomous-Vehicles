@@ -10,9 +10,11 @@ import torch
 
 from mobi05.core.schemas import PredictionOutput, SceneBatch
 from mobi05.dashboard.data_loader import (
+    ROOT_DIR,
     discover_checkpoints,
     get_carla_status,
     load_ablation_table,
+    load_carla_raw_scenes,
     load_eval_json,
     load_failure_cases,
     load_model_for_inference,
@@ -20,6 +22,7 @@ from mobi05.dashboard.data_loader import (
     load_npz_split,
     load_safety_table,
     load_scenario_table,
+    load_synthetic_demo_scene,
 )
 from mobi05.dashboard.plotting_plotly import (
     make_ablation_figure,
@@ -57,7 +60,7 @@ class TestDashboardDataLoaders:
         from mobi05.dashboard.data_loader import load_csv_safe, load_json_safe, load_npz_split
         assert load_json_safe(Path("nonexistent_file_123.json")) is None
         assert load_csv_safe(Path("nonexistent_file_123.csv")) is None
-        arr, man = load_npz_split("carla", "test")
+        arr, man = load_npz_split("nonexistent_source", "test")
         assert arr is None and man == []
 
     def test_phase5_tables_load_when_present(self):
@@ -76,7 +79,18 @@ class TestDashboardDataLoaders:
         assert len(ckpts) >= 2
         carla = get_carla_status()
         assert carla["carla_pkg_installed"] is False
-        assert carla["eval_results_available"] is False
+        assert carla["raw_trace_count"] == 14
+        assert carla["processed_npz_count"] >= 1
+        assert carla["eval_results_available"] is True
+
+    def test_root_dir_and_synthetic_demo_scene(self):
+        assert (ROOT_DIR / "configs" / "model" / "cv.yaml").exists()
+        arrays, manifest = load_synthetic_demo_scene("straight_driving", seed=42)
+        assert arrays["agent_hist"].shape == (1, 32, 50, 9)
+        assert arrays["agent_future"].shape == (1, 32, 60, 2)
+        assert manifest[0]["source"] == "synthetic"
+        assert manifest[0]["is_synthetic"] is True
+        assert manifest[0]["demo_only"] is True
 
     def test_npz_split_and_live_inference_on_av2_test(self):
         arrays, manifest = load_npz_split("argoverse2", "test")

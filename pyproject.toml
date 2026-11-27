@@ -24,6 +24,9 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+ml = [
+    "torch>=2.1",
+]
 av2 = [
     "av2>=0.3.0",
 ]

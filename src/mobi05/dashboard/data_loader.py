@@ -11,7 +11,8 @@ import pandas as pd
 import streamlit as st
 import torch
 
-from mobi05.adapters.carla_adapter import is_carla_available
+from mobi05.adapters.carla_adapter import CarlaAdapter, is_carla_available
+from mobi05.adapters.vectorizer import TrajectoryVectorizer, VectorizerConfig
 from mobi05.core.config import load_experiment_config
 from mobi05.core.registry import MODEL_REGISTRY
 from mobi05.models import (  # noqa: F401
@@ -19,8 +20,9 @@ from mobi05.models import (  # noqa: F401
     InteractionTransformerPredictor,
     SocialLSTMPredictor,
 )
+from mobi05.studio.scenarios import generate_scenario
 
-ROOT_DIR = Path(".")
+ROOT_DIR = Path(__file__).resolve().parents[3]
 DATA_PROCESSED = ROOT_DIR / "data" / "processed"
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
 PHASE5_DIR = ARTIFACTS_DIR / "experiments" / "phase5_av2"
@@ -71,15 +73,26 @@ def load_failure_cases(model_key: str) -> list[dict[str, Any]]:
     return []
 
 
+_SOURCE_DIRS = {
+    "argoverse2": "argoverse2",
+    "synthetic": "synthetic_smoke",
+    "carla": "carla",
+}
+
+
 def load_splits_manifest(source: str) -> dict[str, Any] | None:
-    folder = "argoverse2" if source == "argoverse2" else ("synthetic_smoke" if source == "synthetic" else "carla")
+    folder = _SOURCE_DIRS.get(source)
+    if folder is None:
+        return None
     return load_json_safe(DATA_PROCESSED / folder / "splits.json")
 
 
 @st.cache_data(max_entries=2, show_spinner=False)
 def load_npz_split(source: str, split: str) -> tuple[dict[str, np.ndarray], list[dict[str, Any]]] | tuple[None, list]:
     """Load a single processed NPZ split + manifest lazily (strictly source-separated)."""
-    folder = "argoverse2" if source == "argoverse2" else ("synthetic_smoke" if source == "synthetic" else "carla")
+    folder = _SOURCE_DIRS.get(source)
+    if folder is None:
+        return None, []
     base = DATA_PROCESSED / folder
     npz_path = base / f"{split}.npz"
     manifest_path = base / f"{split}_manifest.json"
@@ -141,11 +154,14 @@ def load_model_for_inference(
 ) -> torch.nn.Module:
     """Load one model on demand for single-scene inference."""
     cfg_map = {
-        "constant_velocity": "configs/model/cv.yaml",
-        "social_lstm": "configs/model/lstm.yaml",
-        "interaction_transformer": "configs/model/transformer.yaml",
+        "constant_velocity": ROOT_DIR / "configs" / "model" / "cv.yaml",
+        "social_lstm": ROOT_DIR / "configs" / "model" / "lstm.yaml",
+        "interaction_transformer": ROOT_DIR / "configs" / "model" / "transformer.yaml",
     }
-    cfg = load_experiment_config(model_config=cfg_map[model_type])
+    cfg = load_experiment_config(
+        base_config=str(ROOT_DIR / "configs" / "base.yaml"),
+        model_config=str(cfg_map[model_type]),
+    )
     # Respect ablation flags if checkpoint has resolved_config.json
     if checkpoint_path:
         resolved = load_json_safe(Path(checkpoint_path).parent / "resolved_config.json")
@@ -177,3 +193,40 @@ def get_carla_status() -> dict[str, Any]:
         "processed_npz_count": len(proc_npz),
         "eval_results_available": eval_csv.exists(),
     }
+
+
+@st.cache_data(max_entries=1, show_spinner=False)
+def load_carla_raw_scenes(raw_dir: str) -> list[Any]:
+    """Load raw CARLA traces lazily with Streamlit caching."""
+    adapter = CarlaAdapter(trace_dir=raw_dir)
+    return adapter.load_raw_scenes()
+
+
+@st.cache_data(max_entries=4, show_spinner=False)
+def load_synthetic_demo_scene(
+    scenario_name: str = "four_way_intersection",
+    seed: int = 42,
+) -> tuple[dict[str, np.ndarray], list[dict[str, Any]]]:
+    """Generate a single-scene SYNTHETIC demo tensor dict in memory for checkpoint/dataset-free demos."""
+    raw = generate_scenario(name=scenario_name, seed=int(seed))
+    canon = TrajectoryVectorizer(VectorizerConfig()).vectorize(raw)
+    arrays = {
+        "agent_hist": canon.agent_hist[None, ...],
+        "agent_type": canon.agent_type[None, ...],
+        "agent_hist_mask": canon.agent_hist_mask[None, ...],
+        "agent_future": canon.agent_future[None, ...],
+        "agent_future_mask": canon.agent_future_mask[None, ...],
+        "focal_index": np.asarray([canon.focal_index], dtype=np.int64),
+        "lane_polylines": canon.lane_polylines[None, ...],
+        "lane_mask": canon.lane_mask[None, ...],
+        "lane_center": canon.lane_center[None, ...],
+        "lane_heading": canon.lane_heading[None, ...],
+    }
+    manifest = [{
+        "scene_id": canon.scene_id,
+        "source": "synthetic",
+        "is_synthetic": True,
+        "demo_only": True,
+        "scenario": scenario_name,
+    }]
+    return arrays, manifest
