@@ -1,0 +1,16 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+data/raw/
+data/processed/
+artifacts/checkpoints/
+artifacts/experiments/carla_eval_backup_stage87/
+.env
+.env.*
+.streamlit/secrets.toml

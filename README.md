@@ -1,3 +1,12 @@
+---
+title: Multi-Agent Motion Prediction
+emoji: 🚗
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # MOBI-05: Multi-Agent Motion Prediction and Interaction-Aware Trajectory Forecasting
 
 B.Tech Capstone Research Project investigating multi-agent autonomous vehicle motion prediction, multimodal uncertainty calibration, interaction modeling, and cross-domain sim-to-real transfer across **Synthetic Road Studio**, an **Argoverse 2 subset**, and **CARLA 0.9.15**.
