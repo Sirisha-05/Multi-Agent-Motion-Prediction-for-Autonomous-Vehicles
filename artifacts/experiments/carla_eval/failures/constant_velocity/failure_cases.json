@@ -1,0 +1,131 @@
+{
+  "description": "Top-20 worst scenes by minFDE@6 (PROXIMITY ALERTS \u2014 not confirmed collisions)",
+  "cases": [
+    {
+      "scene_id": "carla_town03_mixed_traffic_s300",
+      "min_ade_k": 10.30459213256836,
+      "min_fde_k": 26.087913513183594,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1,
+      "ade": 12.714828491210938,
+      "fde": 30.68334197998047
+    },
+    {
+      "scene_id": "carla_town05_mixed_traffic_s700",
+      "min_ade_k": 5.365543842315674,
+      "min_fde_k": 20.731157302856445,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1,
+      "ade": 7.582667350769043,
+      "fde": 25.615522384643555
+    },
+    {
+      "scene_id": "carla_town01_mixed_traffic_s303",
+      "min_ade_k": 8.423280715942383,
+      "min_fde_k": 17.94051170349121,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1,
+      "ade": 9.510881423950195,
+      "fde": 20.10369110107422
+    },
+    {
+      "scene_id": "carla_town05_mixed_traffic_s600",
+      "min_ade_k": 3.529111623764038,
+      "min_fde_k": 8.947728157043457,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1,
+      "ade": 5.809637546539307,
+      "fde": 13.636268615722656
+    },
+    {
+      "scene_id": "carla_town03_mixed_traffic_s401",
+      "min_ade_k": 1.4578031301498413,
+      "min_fde_k": 7.407838821411133,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1,
+      "ade": 1.8551795482635498,
+      "fde": 9.553143501281738
+    },
+    {
+      "scene_id": "carla_town05_mixed_traffic_s501",
+      "min_ade_k": 2.985109567642212,
+      "min_fde_k": 5.605730056762695,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1,
+      "ade": 5.3221845626831055,
+      "fde": 10.276630401611328
+    },
+    {
+      "scene_id": "carla_town01_mixed_traffic_s202",
+      "min_ade_k": 0.49387675523757935,
+      "min_fde_k": 1.5789844989776611,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 2.3307700157165527,
+      "fde": 5.545328617095947
+    },
+    {
+      "scene_id": "carla_town01_mixed_traffic_s101",
+      "min_ade_k": 0.924183189868927,
+      "min_fde_k": 1.4662714004516602,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 2.1701321601867676,
+      "fde": 5.047133922576904
+    },
+    {
+      "scene_id": "carla_town03_mixed_traffic_s201",
+      "min_ade_k": 0.5158213376998901,
+      "min_fde_k": 0.9739644527435303,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 0.5158213376998901,
+      "fde": 0.9739644527435303
+    },
+    {
+      "scene_id": "carla_town03_mixed_traffic_s100",
+      "min_ade_k": 0.28032568097114563,
+      "min_fde_k": 0.5274013876914978,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 0.28032568097114563,
+      "fde": 0.5274013876914978
+    },
+    {
+      "scene_id": "carla_town03_mixed_traffic_s400",
+      "min_ade_k": 0.021673211827874184,
+      "min_fde_k": 0.044141966849565506,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 0.02425241842865944,
+      "fde": 0.04922524467110634
+    },
+    {
+      "scene_id": "carla_town05_mixed_traffic_s500",
+      "min_ade_k": 0.011501727625727654,
+      "min_fde_k": 0.02292889915406704,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 0.012814453803002834,
+      "fde": 0.02551131136715412
+    },
+    {
+      "scene_id": "carla_town01_mixed_traffic_s42",
+      "min_ade_k": 0.010558420792222023,
+      "min_fde_k": 0.022015703842043877,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 0.011872257106006145,
+      "fde": 0.02460571564733982
+    },
+    {
+      "scene_id": "carla_town03_mixed_traffic_s200",
+      "min_ade_k": 0.001571652595885098,
+      "min_fde_k": 0.003391646547242999,
+      "miss_rate_k": 0.0,
+      "n_valid_agents": 1,
+      "ade": 0.0017796066822484136,
+      "fde": 0.003807684639468789
+    }
+  ]
+}

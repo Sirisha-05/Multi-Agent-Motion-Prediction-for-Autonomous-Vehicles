@@ -1,0 +1,11 @@
+{
+  "source": "carla",
+  "evaluation_type": "cross_domain_zero_shot_transfer",
+  "trained_on": "argoverse2 (1,600 train / 200 val, seed 42)",
+  "evaluated_on": "data\\processed\\carla\\test.npz",
+  "domain_shift_limitations": [
+    "Models were trained on real-world Argoverse 2 U.S. city logs and evaluated zero-shot on CARLA simulator dynamics.",
+    "CARLA Traffic Manager autopilot and WalkerAIController kinematics differ from human driving distributions.",
+    "CARLA map lane geometry and synthetic boundary widths differ from Argoverse 2 HD maps."
+  ]
+}

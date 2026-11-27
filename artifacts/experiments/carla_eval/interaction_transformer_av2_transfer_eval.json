@@ -1,0 +1,136 @@
+{
+  "ade": 4.580269992351532,
+  "fde": 9.737000107765198,
+  "min_ade_k": 2.790704016174589,
+  "min_fde_k": 5.98961477620261,
+  "miss_rate_k": 0.9285714285714286,
+  "n_valid_agents": 14,
+  "n_scenes": 14,
+  "focal_only": true,
+  "miss_threshold_m": 2.0,
+  "focal_metrics": {
+    "ade": 4.580269992351532,
+    "fde": 9.737000107765198,
+    "min_ade_k": 2.790704016174589,
+    "min_fde_k": 5.98961477620261,
+    "miss_rate_k": 0.9285714285714286,
+    "n_valid_agents": 14,
+    "n_scenes": 14
+  },
+  "all_agent_metrics": {
+    "ade": 8.784624644688197,
+    "fde": 17.782160544859547,
+    "min_ade_k": 5.187633505498786,
+    "min_fde_k": 10.069004525634936,
+    "miss_rate_k": 0.8990162253099009,
+    "n_valid_agents": 243,
+    "n_scenes": 14
+  },
+  "uncertainty": {
+    "mode_probs": {
+      "mean_entropy": 1.6961839199066162,
+      "max_entropy": 1.7306976318359375,
+      "min_entropy": 1.5623115301132202,
+      "mean_top_mode_prob": 0.2720542848110199,
+      "fraction_confident": 0.0
+    },
+    "brier_score": {
+      "brier_score": 107.8593194904767,
+      "n_valid": 840
+    },
+    "bivariate_nll": {
+      "nll_mean": 4.531019201889336,
+      "nll_std": 2.059201131354229,
+      "n_valid": 840
+    },
+    "calibration": {
+      "expected_confidences": [
+        0.05,
+        0.15,
+        0.25,
+        0.35,
+        0.44999999999999996,
+        0.5499999999999999,
+        0.65,
+        0.75,
+        0.85,
+        0.95
+      ],
+      "observed_fractions": [
+        0.03333333333333333,
+        0.11785714285714285,
+        0.2357142857142857,
+        0.39404761904761904,
+        0.5523809523809524,
+        0.638095238095238,
+        0.6821428571428572,
+        0.7214285714285714,
+        0.7595238095238095,
+        0.7976190476190477
+      ],
+      "ece": 0.06011904761904763
+    }
+  },
+  "by_scenario": {
+    "carla": {
+      "min_ade_k": 2.790704016174589,
+      "min_fde_k": 5.98961477620261,
+      "miss_rate_k": 0.9285714285714286,
+      "n_valid_agents": 1.0,
+      "ade": 4.580269992351532,
+      "fde": 9.737000107765198
+    },
+    "mixed_traffic": {
+      "min_ade_k": 2.790704016174589,
+      "min_fde_k": 5.98961477620261,
+      "miss_rate_k": 0.9285714285714286,
+      "n_valid_agents": 1.0,
+      "ade": 4.580269992351532,
+      "fde": 9.737000107765198
+    },
+    "town_Town01": {
+      "min_ade_k": 1.6844738870859146,
+      "min_fde_k": 3.277750849723816,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1.0,
+      "ade": 6.767220228910446,
+      "fde": 14.285964488983154
+    },
+    "town_Town03": {
+      "min_ade_k": 3.324038028717041,
+      "min_fde_k": 7.825242241223653,
+      "miss_rate_k": 0.8333333333333334,
+      "n_valid_agents": 1.0,
+      "ade": 4.111194411913554,
+      "fde": 9.230332255363464
+    },
+    "town_Town05": {
+      "min_ade_k": 3.096933126449585,
+      "min_fde_k": 5.948037505149841,
+      "miss_rate_k": 1.0,
+      "n_valid_agents": 1.0,
+      "ade": 3.096933126449585,
+      "fde": 5.948037505149841
+    }
+  },
+  "params": {
+    "total": 511858,
+    "trainable": 511858
+  },
+  "latency": {
+    "mean_ms": 25.257469998905435,
+    "std_ms": 0.8034742918763337,
+    "min_ms": 24.19710000685882,
+    "max_ms": 27.59570001217071,
+    "n_runs": 20,
+    "device": "cuda"
+  },
+  "protocol": {
+    "single_mode_selection": "argmax(mode_probs)",
+    "multimodal_selection": "independent min over K modes",
+    "miss_rate_threshold_m": 2.0,
+    "miss_rate_rule": "best-of-K FDE > threshold_m (<= threshold_m is a hit)",
+    "primary_scope": "focal_agent"
+  },
+  "wall_time_s": 0.9023174000030849
+}

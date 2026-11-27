@@ -34,7 +34,7 @@ class CarlaRecorderConfig:
 
     host: str = "localhost"
     port: int = 2000
-    timeout_sec: float = 10.0
+    timeout_sec: float = 45.0
     town_name: str = "Town01"
     scenario_type: str = "mixed_traffic"
     dt: float = 0.1
@@ -85,6 +85,7 @@ class CarlaScenarioRecorder:
         spawned_vehicles: list[Any] = []
         spawned_walkers: list[Any] = []
         walker_controllers: list[Any] = []
+        tm: Any | None = None
 
         try:
             settings = world.get_settings()
@@ -146,6 +147,7 @@ class CarlaScenarioRecorder:
                     "positions": [],
                     "velocities": [],
                     "headings": [],
+                    "yaw_rate": [],
                     "valid_mask": [],
                     "length": float(2.0 * bb.extent.x),
                     "width": float(2.0 * bb.extent.y),
@@ -161,14 +163,19 @@ class CarlaScenarioRecorder:
                         buffers[aid]["positions"].append([0.0, 0.0])
                         buffers[aid]["velocities"].append([0.0, 0.0])
                         buffers[aid]["headings"].append(0.0)
+                        buffers[aid]["yaw_rate"].append(None)
                         buffers[aid]["valid_mask"].append(False)
                         continue
                     tf = actor.get_transform()
                     vel = actor.get_velocity()
+                    ang_vel = actor.get_angular_velocity() if hasattr(actor, "get_angular_velocity") else None
                     # Convert CARLA left-handed (x, y, yaw) -> right-handed (x, -y, -yaw)
                     buffers[aid]["positions"].append([float(tf.location.x), -float(tf.location.y)])
                     buffers[aid]["velocities"].append([float(vel.x), -float(vel.y)])
                     buffers[aid]["headings"].append(-math.radians(float(tf.rotation.yaw)))
+                    buffers[aid]["yaw_rate"].append(
+                        -math.radians(float(ang_vel.z)) if ang_vel is not None else None
+                    )
                     buffers[aid]["valid_mask"].append(True)
 
             focal_id = str(spawned_vehicles[0].id)
@@ -199,6 +206,7 @@ class CarlaScenarioRecorder:
                     length=buf["length"],
                     width=buf["width"],
                     is_focal=(aid == focal_id),
+                    yaw_rate=buf["yaw_rate"],
                 )
                 for aid, buf in buffers.items()
             ]
@@ -234,6 +242,11 @@ class CarlaScenarioRecorder:
             for actor in spawned_walkers + spawned_vehicles:
                 try:
                     actor.destroy()
+                except Exception:
+                    pass
+            if tm is not None:
+                try:
+                    tm.set_synchronous_mode(False)
                 except Exception:
                     pass
             try:

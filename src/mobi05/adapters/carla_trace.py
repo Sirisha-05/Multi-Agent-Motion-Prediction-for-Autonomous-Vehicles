@@ -32,6 +32,7 @@ class CarlaTraceActor:
     length: float = 4.5
     width: float = 1.9
     is_focal: bool = False
+    yaw_rate: list[float | None] | None = None  # [T_total] rad/s; None if unavailable
 
 
 @dataclass
@@ -113,6 +114,12 @@ class CarlaTrace:
             if vm.any():
                 if not (np.isfinite(pos[vm]).all() and np.isfinite(vel[vm]).all() and np.isfinite(hdg[vm]).all()):
                     raise ValueError(f"Actor {actor.actor_id!r} has non-finite values on valid frames.")
+            if actor.yaw_rate is not None:
+                if len(actor.yaw_rate) != t_total:
+                    raise ValueError(f"Actor {actor.actor_id!r} yaw_rate length != {t_total}")
+                for idx, yr in enumerate(actor.yaw_rate):
+                    if yr is not None and not np.isfinite(float(yr)):
+                        raise ValueError(f"Actor {actor.actor_id!r} has non-finite yaw_rate at step {idx}.")
 
     def to_dict(self) -> dict[str, Any]:
         self.validate()
@@ -142,6 +149,7 @@ class CarlaTrace:
                     "length": a.length,
                     "width": a.width,
                     "is_focal": a.is_focal,
+                    **({"yaw_rate": a.yaw_rate} if a.yaw_rate is not None else {}),
                 }
                 for a in self.actors
             ],
@@ -180,6 +188,7 @@ class CarlaTrace:
                 length=float(a.get("length", 4.5)),
                 width=float(a.get("width", 1.9)),
                 is_focal=bool(a.get("is_focal", str(a["actor_id"]) == str(data["focal_actor_id"]))),
+                yaw_rate=list(a["yaw_rate"]) if a.get("yaw_rate") is not None else None,
             )
             for a in data["actors"]
         ]

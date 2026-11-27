@@ -41,3 +41,6 @@ Thumbs.db
 .vscode/
 .idea/
 .streamlit/secrets.toml
+
+# Local session backups (not research artifacts)
+artifacts/experiments/carla_eval_backup_stage87/
